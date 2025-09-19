@@ -1,0 +1,58 @@
+# PlatformIO build artifacts (ignore builds but not the project sources)
+.pio/
+.pioenvs/
+.piolibdeps/
+# Also ignore any .pio* inside Projects subfolders
+Projects/**/.pio*/
+Projects/**/.pioenvs*/
+Projects/**/.piolibdeps*/
+Projects/**/**/README
+    
+# PlatformIO caches and local platform packages
+.cache/
+.platformio/
+packages/
+toolchain-*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+.venv/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.sublime-*
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files, swap
+*.log
+tmp/
+temp/
+*.swp
+*~
+
+# Build outputs / artifacts
+build/
+dist/
+bin/
+obj/
+*.o
+*.elf
+*.hex
+*.bin
+
+# Docker / CI local files
+docker-compose.override.yml
+.env
+*.tar
+*.tar.gz
+*.zip
+*.7z
