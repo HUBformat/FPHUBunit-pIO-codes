@@ -89,7 +89,7 @@ fi
 BOARD_JSON="$HOME/.platformio/platforms/chipsalliance/boards/swervolf_nexys.json"
 if [ -f "$BOARD_JSON" ]; then
     echo "Modifying $BOARD_JSON (backup created as $BOARD_JSON.bak)..."
-    sed -i.bak 's/"march": "rv32imac"/"march": "rv32im_zicsr_zfinx"/g' "$BOARD_JSON"
+    sed -i.bak 's/"march": "rv32imac"/"march": "rv32imc_zicsr_zfinx"/g' "$BOARD_JSON"
 else
     echo "Warning: $BOARD_JSON not found"
 fi
