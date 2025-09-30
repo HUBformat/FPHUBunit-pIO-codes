@@ -1,0 +1,74 @@
+--- bsp_printf.c	2025-09-30 12:00:25.996517557 +0200
++++ .platformio/packages/framework-wd-riscv-sdk/board/nexys_a7_eh1/bsp/bsp_printf.c	2020-08-09 11:06:57.000000000 +0200
+@@ -169,8 +169,6 @@
+ } params_t;
+ 
+ 
+-
+-
+ /*----------------------------------------------------*/
+ /* puts: print string                  */
+ /*----------------------------------------------------*/
+@@ -313,32 +311,6 @@
+     return(n);
+ }
+ 
+-
+-// Auxiliar function to output floating point numbers
+-static void outfloat(double val, int precision)
+-{
+-    if (val < 0) {
+-        printUartPutchar('-');
+-        val = -val;
+-    }
+-
+-    long int_part = (long)val;
+-    double frac = val - (double)int_part;
+-
+-    // print integer part 
+-    outnum(int_part, 10L, NULL);  
+-
+-    printUartPutchar('.');
+-
+-    // print fractional part 
+-    for (int i = 0; i < precision; i++) {
+-        frac *= 10.0;
+-        int digit = (int)frac;
+-        printUartPutchar('0' + digit);
+-        frac -= digit;
+-    }
+-}
+-
+ /*---------------------------------------------------*/
+ /*                                                   */
+ /* This routine operates just like a printf/sprintf  */
+@@ -414,6 +386,7 @@
+             case 'l':
+                 long_flag = 1;
+                 break;
++
+             case 'd':
+       case 'u':
+                 if (long_flag || ch == 'D') 
+@@ -466,21 +439,6 @@
+                 ctrl++;
+                 break;
+ 
+-              // add floating point support
+-              case 'f':
+-              {
+-                double d = va_arg(argp, double);
+-
+-                // default precision 
+-                int prec = 6;
+-
+-                // if there is a dot and a number after it, use that as precision 
+-                if (dot_flag)
+-                    prec = par.num2;
+-
+-                outfloat(d, prec);
+-                continue;
+-              }
+             default:
+                 continue;
+         }
