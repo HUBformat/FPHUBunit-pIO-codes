@@ -13,7 +13,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 RUN mkdir -p /opt/workspace
 WORKDIR /opt/workspace
 
-COPY ./Scripts/setup-mod.sh /opt/setup-mod.sh
+COPY ./Scripts/ /opt/
 
 # Install system deps and PlatformIO in a single layer
 RUN apt-get update -qq && \
@@ -45,13 +45,19 @@ RUN apt-get update -qq && \
 # Ensure PlatformIO venv is on PATH for subsequent pio commands
 ENV PATH="/root/.platformio/penv/bin:${PATH}"
 
-# Install CHIPS Alliance platform and optionally prefetch toolchains
+# Install CHIPS Alliance platform and prefetch toolchains
 RUN pio platform install chipsalliance && \
     pio --version && \
     pio platform show chipsalliance && \
     mkdir -p /opt/bootstrap && \
     printf "[env:swervolf_nexys]\nplatform = chipsalliance\nboard = swervolf_nexys\nframework = wd-riscv-sdk\n" > /opt/bootstrap/platformio.ini && \
-    cd /opt/bootstrap && pio pkg update && pio run || true
+    cd /opt/bootstrap && \
+    echo "Installing framework and toolchain packages..." && \
+    pio pkg update && \
+    pio pkg install && \
+    echo "Verifying framework installation..." && \
+    ls -la /root/.platformio/packages/ && \
+    test -d "/root/.platformio/packages/framework-wd-riscv-sdk" || { echo "ERROR: framework-wd-riscv-sdk not installed"; exit 1; }
 
 # Apply mods using the supplied script
 RUN chmod +x /opt/setup-mod.sh && /opt/setup-mod.sh
