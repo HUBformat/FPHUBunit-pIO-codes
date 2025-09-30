@@ -94,6 +94,28 @@ else
     echo "Warning: $BOARD_JSON not found"
 fi
 
+# Apply float_printf patch to bsp_printf.c
+BSP_PRINTF="$HOME/.platformio/packages/framework-wd-riscv-sdk/board/nexys_a7_eh1/bsp/bsp_printf.c"
+PATCH_FILE="$(dirname "$0")/float_printf.patch"
+
+if [ -f "$PATCH_FILE" ]; then
+    if [ -f "$BSP_PRINTF" ]; then
+        echo "Applying float_printf patch to $BSP_PRINTF (backup created as $BSP_PRINTF.bak)..."
+        # Create backup before applying patch
+        cp "$BSP_PRINTF" "$BSP_PRINTF.bak"
+        # Apply the patch in reverse (since the patch removes floating point support)
+        patch -R "$BSP_PRINTF" < "$PATCH_FILE" || {
+            echo "Warning: Patch application failed. File may already be patched or patch may not apply cleanly."
+            echo "Restoring backup..."
+            mv "$BSP_PRINTF.bak" "$BSP_PRINTF"
+        }
+    else
+        echo "Warning: Target file $BSP_PRINTF not found"
+    fi
+else
+    echo "Warning: Patch file $PATCH_FILE not found"
+fi
+
 # Done
 echo "Script completed."
 
