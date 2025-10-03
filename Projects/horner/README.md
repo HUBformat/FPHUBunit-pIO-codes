@@ -29,7 +29,7 @@ Build using Docker (reproducible)
 - Build image (repo root):
   - docker build -t fphub-pio:latest .
 - Run build inside container:
-  - docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest pio run -d Projects/horner
+  - docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest run -d Projects/horner
 - On Windows use the equivalent mount syntax (see repository README).
 
 Run / Inspect output
@@ -37,5 +37,6 @@ Run / Inspect output
   - pio device monitor -d Projects/horner -b 115200
 - If running as a host/simulated target, inspect the build output (pio run) for printed lines.
 
-Notes on randomness and reproducibility
+Notes:
 - The example uses a deterministic PRNG seeded in main.c. For repeatable runs, set the seed to a fixed value; for varied tests, seed with a changing value (e.g., a timer or host-supplied value).
+- The `-ffp-contract=off` compiler flag is used to disable floating-point contraction (e.g., fused multiply-add, FMA). This ensures that floating-point operations are not combined into a single instruction, which is useful for testing individual floating-point instructions. If you want to test the behavior with FMA enabled, feel free to remove this flag from the build configuration in platformio.ini file.

@@ -13,13 +13,12 @@ Quick build (PlatformIO CLI)
   - pio run -d Projects/horner
   - pio run -d Projects/neural
 
-Using Docker (recommended for reproducible toolchain)
-- Build the image from repo root:
+Using Docker (recommended for reproducibility)
   - docker build -t fphub-pio:latest .
 - Run a build inside the container (example):
-  - docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest pio run -d Projects/helloworld
+  - docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest run -d Projects/helloworld
 
 Notes
 - Each project contains its own README and PlatformIO configuration. Check those for project-specific details.
 - If builds fail, run Scripts/setup-mod.sh (or use the Docker image which runs it) to apply required PlatformIO/toolchain modifications.
-- See the repository README for more details about the Docker image, setup script, and references.
+- See the repository README in the root directory for more details about the Docker image, setup script, and references.

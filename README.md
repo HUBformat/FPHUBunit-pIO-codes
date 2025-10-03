@@ -1,6 +1,6 @@
 # FPHUBunit-pIO-examples
 
-Software examples showing how to use FPHUBunit with ZFINX and a the custom HUB FPU via PlatformIO and Docker. This repository hosts PlatformIO projects, build scripts, documentation and a Docker setup to demonstrate compiling and running floating-point code on RVFPGA using the ZFINX extension and the custom FPU added in FPHUBunit.
+Software examples showing how to use FPHUBunit with ZFINX and the custom HUB FPU via PlatformIO and Docker. This repository hosts PlatformIO projects, build scripts, documentation and a Docker setup to demonstrate compiling and running floating-point code on RVFPGA using the ZFINX extension and the custom FPU added in FPHUBunit.
 
 ## Repository goals
 - Provide small, focused PlatformIO example projects that exercise FPHUBunit + ZFINX + custom FPU.
@@ -10,8 +10,8 @@ Software examples showing how to use FPHUBunit with ZFINX and a the custom HUB F
 
 ## Contents
 - Projects/ — PlatformIO example projects (helloworld, horner, neural)
-- Scripts/setup-mod.sh — script to apply required modifications to platformIO files
-- Dockerfile — build environment with PlatformIO and CHIPS Alliance platform preinstalled
+- Scripts/ — Files to apply required modifications to platformIO configuration
+- Dockerfile — Build environment with PlatformIO and CHIPS Alliance platform preinstalled
 - README.md — this file
 
 Each Project folder contains a self-contained PlatformIO project. See individual project README files for project-specific notes.
@@ -24,20 +24,21 @@ Each Project folder contains a self-contained PlatformIO project. See individual
 2. Run PlatformIO inside container, mounting the repo:
    - Linux (recommended):
      ```
-     docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest pio run -d Projects/helloworld
+     docker run --rm -it -v "$(pwd)":/opt/workspace fphub-pio:latest run -d Projects/helloworld
      ```
    - PowerShell:
      ```
-     docker run --rm -it -v ${PWD}:/opt/workspace fphub-pio:latest pio run -d Projects/helloworld
+     docker run --rm -it -v ${PWD}:/opt/workspace fphub-pio:latest run -d Projects/helloworld
      ```
    - CMD:
      ```
-     docker run --rm -it -v %cd%:/opt/workspace fphub-pio:latest pio run -d Projects\helloworld
+     docker run --rm -it -v %cd%:/opt/workspace fphub-pio:latest run -d Projects\helloworld
      ```
 
 Notes:
 - The Dockerfile runs Scripts/setup-mod.sh to apply local modifications (see that script for details).
 - The image installs PlatformIO and the chipsalliance platform; initial downloads (including an updated GCC toolchain required for ZFINX) can be large and may take some time.
+- Ensure proper ownership of the `.pio` folder when mixing Docker and native PlatformIO to prevent permission errors.
 
 ## Local development (without Docker)
 1. Install PlatformIO (CLI) or use the PlatformIO IDE:
