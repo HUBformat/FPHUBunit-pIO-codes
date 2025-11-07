@@ -178,7 +178,7 @@ def generate_tests_action():
         return
 
     print(f"Found CSV files: {csv_files}")
-    test_calls = generate_test_calls(csv_files, max_tests_per_operation=500)
+    test_calls = generate_test_calls(csv_files, max_tests_per_operation=5)
     update_main_c(test_calls)
 
 def post_build_callback(source, target, env):

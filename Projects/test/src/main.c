@@ -49,6 +49,24 @@ static inline float fadd_hw(float x, float y) {
     return result;
 }
 
+static inline float fsub_hw(float x, float y) {
+    float result;
+    asm volatile ("fsub.s %0, %1, %2" : "=f"(result) : "f"(x), "f"(y));
+    return result;
+}
+
+static inline float fmul_hw(float x, float y) {
+    float result;
+    asm volatile ("fmul.s %0, %1, %2" : "=f"(result) : "f"(x), "f"(y));
+    return result;
+}
+
+static inline float fdiv_hw(float x, float y) {
+    float result;
+    asm volatile ("fdiv.s %0, %1, %2" : "=f"(result) : "f"(x), "f"(y));
+    return result;
+}
+
 // Generic version for 2-operand floating-point operations
 int test_fp_op2_s_hex(int testnum, riscv_fp_op_t op, uint32_t expected_hex, 
                       uint32_t val1_hex, uint32_t val2_hex, int expected_flags) {
@@ -63,13 +81,13 @@ int test_fp_op2_s_hex(int testnum, riscv_fp_op_t op, uint32_t expected_hex,
             result.f = fadd_hw(u1.f, u2.f);
             break;
         case FSUB_S:
-            result.f = u1.f - u2.f;
+            result.f = fsub_hw(u1.f, u2.f);
             break;
         case FMUL_S:
-            result.f = u1.f * u2.f;
+            result.f = fmul_hw(u1.f, u2.f);
             break;
         case FDIV_S:
-            result.f = u1.f / u2.f;
+            result.f = fdiv_hw(u1.f, u2.f);
             break;
         case FSQRT_S:
             result.f = fsqrt_hw(u1.f);
